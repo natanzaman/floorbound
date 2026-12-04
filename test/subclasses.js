@@ -117,7 +117,7 @@ const ok = name => console.log(`  ok ${++n} - ${name}`);
   ok('controls: skill4 (G, pad LB+RT), no conflicts in the defaults');
 
   // never advertised or shipped: nothing the browser can load (public/ and every shared file it imports, followed
-  // import by import), nor the README, NEXT or the Named, names it or holds its rules
+  // import by import), nor the README, STATUS / OPEN_ITEMS or the Named, names it or holds its rules
   const shipped = new Set(), queue = readdirSync(path.join(root, 'public')).filter(f => /\.(js|mjs|html|css)$/.test(f)).map(f => path.join('public', f));
   while (queue.length) {
     const f = queue.shift();
@@ -133,12 +133,13 @@ const ok = name => console.log(`  ok ${++n} - ${name}`);
   const sharedShipped = [...shipped].filter(f => f.startsWith('shared/'));
   assert.ok(sharedShipped.includes('shared/subclasses.js') && sharedShipped.includes('shared/academy.js'), `the walk finds the shared imports (${sharedShipped.length})`);
   const WORDS = /wanderer|own road|hidden (path|pick|option)|unlisted (pick|path|specialisation)|canFind|borrowFrom|cleanBorrow|borrowedTotals|keepWander|wanderBlock|tierPow|path\.wb|path\.found/i;
-  for (const f of [...shipped, 'README.md', 'docs/NEXT.md']) {
+  const docFiles = ['AGENTS.md', ...['docs/how-it-works', 'docs/decisions'].flatMap(d => existsSync(path.join(root, d)) ? readdirSync(path.join(root, d)).filter(f => f.endsWith('.md')).map(f => d + '/' + f) : [])];
+  for (const f of [...shipped, 'README.md', 'docs/STATUS.md', 'docs/OPEN_ITEMS.md', ...docFiles]) { // docs/NEXT.md was split into these two (2026-12-04)
     const txt = readFileSync(path.join(root, f), 'utf8'), m = txt.match(WORDS);
     assert.ok(!m, `${f} holds "${m?.[0]}"`);
   }
   for (const d of Object.values(NAMED)) assert.ok(!/wanderer/i.test(JSON.stringify(d)), `${d.id}: story text`);
-  ok('the unlisted pick ships nowhere: public/, every shared file it imports, README, NEXT, the Named');
+  ok('the unlisted pick ships nowhere: public/, every shared file it imports, README, STATUS, OPEN_ITEMS, the Named');
 }
 
 // ---------------- 2. in process ----------------
