@@ -1,5 +1,7 @@
 # Floorbound: notes for Claude
 
+@docs/agents/core.md
+
 A Sword Art Online-inspired co-op 3D browser game. The owner (Natan) builds it with a few friends who play-test.
 Start every session by reading `docs/NEXT.md` (what to do next, local setup), then `docs/ROADMAP.md` (full specs, the owner's decisions and the task trackers).
 
@@ -49,10 +51,3 @@ Start every session by reading `docs/NEXT.md` (what to do next, local setup), th
   - New feature tests: `itemcards`, `selfbar` (browser, `.mjs`), `accesslevels`, `freebots`, `targeting` (+ `targeting.py`), `wellwake` (+ `wellwake.py`), `guilds` (+ `guilds.py`), `academy`, `subclasses`, `life`, `towns` (each + `.py`), `combatqw`, `crossfeature`, `personality`, `botplans`, `botdays`, `daypick`, `residents`, `awaytab` (`.mjs`, browser).
 - **Style:** small, focused diffs that respect existing patterns. Data-driven over per-case hardcoding. Keep the in-game guide (`public/guide.js`) and README in step with mechanics.
 - **Talking to the owner:** concise and outcome-first, in plain words. He reads on his phone.
-
-## Plan before code
-Copied from Natan's global rules (`~/.claude/CLAUDE.md`, "Plan before code"), because cloud sessions do not read that file. Change both together.
-- Before the first code edit of any task bigger than a one-line or one-spot fix (more than one file, more than about 30 changed lines, a bug whose cause is not yet known, or anything touching data, security, a migration or a state machine), write a short plan, then code: the goal and how done is checked, the files to change, the approach (and the option rejected, if any), the main risk, and the check that will prove it works.
-- The plan opens with a marker line, `Plan (S|M|L):` (S = one area, under about 100 changed lines; M = several files or one subsystem; L = a feature, a phase or a cross-cutting change), in the message before the first edit. Unattended and cloud sessions write it and carry on without waiting, and copy it into the PR description or progress log.
-- If the plan proves wrong mid-task, write one `Plan change:` line (what was wrong, the new approach) before continuing.
-- Why: in a cross-project report (2026-12-03), sessions with a plan written before coding averaged 0.61 unresolved errors per session, against 0.78 without; task complexity was not controlled. The markers let the next report compare plan vs no plan on tasks of the same size (Natan, 2026-12-03).
