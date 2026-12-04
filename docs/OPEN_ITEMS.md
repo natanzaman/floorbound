@@ -27,7 +27,7 @@ The one list of unfinished work. One line each: id, date added, owner, an action
 - OI-24 (2026-11-20) [Natan] J3 phase rest default is 2 s (an agent's pick); confirm or change -> docs/briefs/progress-batch-2026-11-19.md (boss fixer)
 - OI-25 (2026-11-17) [Natan] Skipped for now: achievements, dailies / the weekly board, cosmetics; deeper loot beyond H2 (armor builds) -> docs/ROADMAP.md "Owner decisions (2026-11-17)"; docs/archive/NEXT.md "Still open from earlier"
 - OI-26 (2026-12-04) [Natan] Longer term: Floors 4-5 and zone servers for hundreds of players -> README.md "Next steps"
-- OI-27 (2026-12-04) [Natan] Confirm the Render service uses the render.yaml Blueprint (Node), not Docker -> render.yaml
+- OI-27 (2026-12-04) [Natan] Render runs floorbound from the Dockerfile, not the render.yaml Blueprint: decide whether to set `maxShutdownDelaySeconds` (300) in the dashboard or link the Blueprint, else the boss-fight shutdown wait is cut short -> render.yaml, docs/how-it-works/03-deploy.md
 
 ## Waived
 

@@ -7,9 +7,9 @@ A push to `main` deploys the live game on Render; the old server drains, saves a
 
 ## Steps
 1. An agent merges into `main` and pushes with lease (AGENTS.md "Commands").
-2. Render (free plan, service `floorbound`) auto-deploys every push to `main`: it builds (`npm install`) and starts `node server/index.js` (not `npm start`, so SIGTERM reaches the server); health check `/status`.
+2. Render (free plan, service `floorbound`, runtime docker) auto-deploys every push to `main`: it builds the `Dockerfile` and runs its CMD. No health check path is set on the service (checked on Render 2026-12-04). `render.yaml` (`npm install`, `node server/index.js`, health check `/status`) is a Blueprint the service does not use (OI-27).
 3. Render keeps the old instance serving while the new one starts, then sends it SIGTERM.
-4. `server/shutdown.js` tells everyone "Update incoming: you'll reconnect in a moment"; if a boss fight with players in it is running it waits for the fight to end, at most 4 minutes (`maxShutdownDelaySeconds: 300` in `render.yaml`; `SHUTDOWN_HOLD_MS` overrides), then saves every character and exits.
+4. `server/shutdown.js` tells everyone "Update incoming: you'll reconnect in a moment"; if a boss fight with players in it is running it waits for the fight to end, at most 4 minutes (`maxShutdownDelaySeconds: 300` in `render.yaml`, not live on the service, see OI-27; `SHUTDOWN_HOLD_MS` overrides), then saves every character and exits.
 5. Clients auto-reconnect (`reconnect()` in `public/main.js`).
 
 ## Files

@@ -38,7 +38,7 @@ Any box (cloud workspace included):
 Where a rule here differs from `docs/agents/core.md`, this file wins.
 - **Deploy:**
   - Render free plan, service `floorbound` (Docker), with auto-deploy on every push to `main`.
-  - Runtime per `render.yaml`: Node (`npm install`, `node server/index.js`); the `Dockerfile` is for Railway/Fly (README). Dashboard not checked (OI-27).
+  - Checked on Render 2026-12-04: the service runs from the `Dockerfile` (runtime docker, auto-deploy on commit). `render.yaml` is a Blueprint the service does not use, so settings only there (for example `maxShutdownDelaySeconds`) are not live (OI-27).
   - The owner wants to stay on the free plan.
   - Every push restarts the live server; clients auto-reconnect.
 - **Parallel work:** each agent works in its own git worktree on its own branch.
