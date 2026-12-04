@@ -59,14 +59,14 @@ Done and live:
 - **Start:** everyone is an Initiate and picks a weapon (sword, spear, bow, staff, wand) for basic attacks and abilities;
   the Academy trial at level 5 commits you to one of the 7 classes, and the abilities upgrade into it
   (`docs/briefs/academy.md`). Subclasses at level 15, two per class (`docs/briefs/subclasses.md`; its last part holds a
-  deliberately unadvertised option: keep it out of the UI, guide, README and NEXT).
+  deliberately unadvertised option: keep it out of the UI, guide, README and NEXT; NEXT is now docs/STATUS.md and docs/OPEN_ITEMS.md).
 - **Society:** guilds first, then towns that grow per floor, citizenship and Steward elections; bots and the Named vote
   and act as citizens. PvE town raids, no PvP sieges. Life classes (farming, cooking, alchemy, fishing, smithing).
 - **Order, all built and pushed 2026-11-22:** combat quick wins + guilds → Academy → subclasses → life classes →
-  floor towns → Stewards. Every tuning number in these is a first guess waiting on play-tests (see NEXT).
+  floor towns → Stewards. Every tuning number in these is a first guess waiting on play-tests (see docs/OPEN_ITEMS.md).
 
 ## Tasks
-**Status 2026-11-20: A–K are done and merged** (specs kept below for reference), except F7 (film work, paused by the owner). What to do next and the owner calls waiting: `docs/NEXT.md`.
+**Status 2026-11-20: A–K are done and merged** (specs kept below for reference), except F7 (film work, paused by the owner). What to do next and the owner calls waiting: `docs/STATUS.md` and `docs/OPEN_ITEMS.md` (the 2026-11-20 handoff is archived: `docs/archive/NEXT.md`).
 
 Each task has its own branch and worktree. Specs below; acceptance criteria are what "done" means.
 
@@ -158,7 +158,7 @@ F2 calls the others through these names, so keep them exactly. Every server meth
 - **Merging (several agents at once):** merge into `main` and push under a lock, so two merges never interleave:
   `flock /home/claude/floorbound/.git/fb-merge.lock -c 'cd /home/claude/floorbound && git merge --no-ff feat/<name> && <run all tests> && git -c push.negotiate=true push --force-with-lease origin main'`.
   Resolve conflicts keeping both sides. If the push gets HTTP 429 from the proxy, wait 5 s and retry once. Then remove your worktree and branch, and update the tracker row.
-- **Tests after merging:** your own new test, the existing tests for the files you touched, and `node test/combat.js` and `node test/feeltext.js` as a smoke check. DB tests need `DATABASE_URL` (see CLAUDE.md).
+- **Tests after merging:** your own new test, the existing tests for the files you touched, and `node test/combat.js` and `node test/feeltext.js` as a smoke check. DB tests need `DATABASE_URL` (see AGENTS.md).
 
 ### F1. Speech bubbles (`feat/bubbles`)
 1. **Bubbles above heads** for chat lines from characters: `say` (`/s`) to everyone in range (40 m), party chat to party members, global chat to everyone. Spectators see all of them. Bot chatter gets bubbles too. `/b` orders never show.

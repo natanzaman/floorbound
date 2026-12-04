@@ -1,4 +1,4 @@
-// Film dialogue in a real browser (docs/handoffs/film-dialogue-brief.md): the director's say lines show as subtitles in
+// Film dialogue in a real browser (docs/archive/handoffs/film-dialogue-brief.md): the director's say lines show as subtitles in
 // the film view (inside the lower letterbox bar, replaced by the next line, gone after their hold) and play their
 // voice-over file in the film view and a plain spectator; a plain spectator gets no subtitles.
 // Needs Playwright for Node (not a dependency: `npm i --no-save playwright`, or point PLAYWRIGHT at its index.mjs) and the

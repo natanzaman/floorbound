@@ -1,5 +1,7 @@
 # Floorbound: what's next (handoff, 2026-11-20)
 
+Superseded (2026-12-04): current state is docs/STATUS.md, open work and owner calls are docs/OPEN_ITEMS.md, local setup and pushing are in AGENTS.md. Text below is unchanged.
+
 Start here, then use `docs/ROADMAP.md` for full specs and owner decisions. Everything in sections A–K is merged and live, except F7. The batch of 2026-11-19 (K1b gamepad + menu navigation, K2 Controls screen + account sync, K3 accessibility, K4 scripted pad tests, J3 boss timing tables + melee openings + `scripts/tuneboss.js`, small items) went out with a hard review (Opus high) and its fixes, plus a check on a real wired pad (SCUF on Mac Chrome, WebUSB). Batch log: `docs/briefs/progress-batch-2026-11-19.md`.
 
 ## Batch of 2026-11-20 (merged and pushed)
