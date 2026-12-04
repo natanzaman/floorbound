@@ -61,3 +61,11 @@ docs/briefs/progress-controller-validation.md.
 
 ## Not verified
 - Prompt changes on a real phone; WebUSB retry path on real hardware; server restart for {key:} texts on 38010.
+
+## Check closure (2026-12-03)
+
+| Check (file:line) | State | Evidence or reason |
+|---|---|---|
+| handoff-controller-validation.md:63 prompt changes on a real phone | WAIVED (Natan 2026-12-03, not validated in real life) | not run on a phone (SCUF session at line 18 was desktop only) |
+| handoff-controller-validation.md:63 WebUSB retry path on real hardware | WAIVED (Natan 2026-12-03, not validated in real life) | retry path not named in SCUF play at line 18 |
+| handoff-controller-validation.md:63 server restart for {key:} texts on 38010 | WAIVED (Natan 2026-12-03, not validated in real life) | restart not run |

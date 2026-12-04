@@ -48,3 +48,13 @@ Pad on real hardware (controller session doing it); colour-blind palettes by eye
 
 ## Next chat
 Read this file, then the last entries of docs/briefs/progress-batch-2026-11-19.md. Wait for the three fixer reports (item 1-3 under "In flight"; match by content), then follow "Next steps". Report recipient: Natan (this is the top session).
+
+## Check closure (2026-12-03)
+
+| Check (file:line) | State | Evidence or reason |
+|---|---|---|
+| handoff-batch-2026-11-19.md:47 pad on real hardware | PASS | line 26: Natan played a wired SCUF on Mac Chrome, checklist passed, 4 items OK'd |
+| handoff-batch-2026-11-19.md:47 colour-blind palettes by eye | WAIVED (Natan 2026-12-03, not validated in real life) | deuter/trit palettes not eyeballed |
+| handoff-batch-2026-11-19.md:47 UI-scale caps for #hall, #smith, #skillsp | WAIVED (Natan 2026-12-03, not validated in real life) | not checked in a browser |
+| handoff-batch-2026-11-19.md:47 applyAccess on account sync | WAIVED (Natan 2026-12-03, not validated in real life) | not checked in a browser |
+| handoff-batch-2026-11-19.md:47 opening glow/callout | WAIVED (Natan 2026-12-03, not validated in real life) | not seen in a real client |
