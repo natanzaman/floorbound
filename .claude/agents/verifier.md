@@ -20,6 +20,8 @@ Proof run: when the brief names the commit before the review fixes and, per find
 - Never edit files in the real working tree. The trap removes the worktree in every case, even when a step fails; say so. If the tests cannot run there (missing dependencies, a build folder, no fallback that works), report that instead of installing anything; the orchestrator then gives the re-check the implementer's pasted output instead.
 - Report, per finding, both outputs verbatim, the test counts, and `git diff --stat <commit>` of the fixed tree. A test that fails in the fixed tree is reported as failing. Say nothing about whether the fix is right.
 
+Closure pass (only when the brief asks for it: the review's numbered findings, the fix diff and the commit before the fixes; used for L or risky work): do the proof run above for every finding of bug severity or above, run each minor finding's regression test in the fixed tree, and read the fix diff against each finding. Start the report with one line, exactly: `Closure: pass|fail (closed <finding numbers or none>; open <finding numbers or none>)`. A finding is closed only when its test fails before the fix (bug severity or above), passes after it, and the diff touches what the finding names; this line is the one place you judge. Then the report below, unchanged.
+
 Report, in this order:
 0. The tree you checked: `git rev-parse --short HEAD` and `git status --short`, run just before the checks and copied exactly.
 1. The command(s) you ran.
