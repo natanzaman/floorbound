@@ -35,3 +35,24 @@
 - Test servers stopped. Nothing running.
 - 2026-11-18: Natan OK'd the reset ("Yes, reset and push"). Local main reset to origin/main, merged --no-ff -> a855ca2 (tree identical to the tested branch 84770da), pushed (via gh credential helper; plain git HTTPS has no login).
 - Done. Open for Natan: wild Dire Wolf at the raid gate in s2; a retake from s3 shows the HUD (clean/letterbox are set in s1).
+
+## 2026-11-18 hub chat 2 (f7-polish-hub.md)
+- Natan: Dire Wolf attacking the cast in s2 is fine; s3-retake HUD dropped (everything is retaken after the polish).
+- Natan: every push is `git push --force-with-lease --force-if-includes`. Global CLAUDE.md rule, ~/.claude commit cf42322. The three sessions were told; the recorder hit the --force-if-includes refusal once and fixed it by rebasing its unpushed branch.
+- On main: recorder 6b4ab5d (60 fps + audio), film dialogue bd41505 (subtitles + Kokoro voices). Dialogue session waits on Natan's voice picks (18 samples sent).
+- Ability pacing: both halves in its branch f68fde7, 9 tests pass, Warden after-change 4/4 kills, 85 s, 0.3 deaths/run (was 1.0), 93% rings dodged. Not merged yet.
+- 02:46Z: pacing merged (3e0894d); all three polish pieces on main. Dialogue session found the s1 Pell/Juno cue bug (ep1-first-line.yaml:38). Context 247k -> clear; next steps in f7-polish-hub.md "Next chat".
+
+## 2026-11-18 hub chat 3 (f7-polish-hub.md)
+- Pell cue fix on main: 9c4a263 (id pell_fifth; Juno `after: pell_fifth`), merge e0a31fa pushed f0655e1..e0a31fa from the main checkout.
+  Checks at 9c4a263: node test/director.js -> "all 43 passed"; PORT=3742 node test/cine.js -> "# 11 passed". Worktree + branch removed.
+- Push lessons: the osxkeychain helper has no GitHub login here; `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push ...` works (sandbox off).
+  --force-if-includes checks the reflog of the LOCAL branch named like the destination (refs/heads/main), so push to main only from the main checkout
+  after `git merge --ff-only origin/main` there; pushing feat/x:main from a worktree is refused ("remote ref updated since checkout").
+- Full Ep 1 take (fresh server 3821, take worktree .claude/worktrees/floorbound-ep1-take detached at e0a31fa, node_modules -> film-dialogue worktree's):
+  `node scripts/film/record.mjs 3821 ~/Movies/floorbound-ep1/take-full-polish-1 docs/story/ep1-first-line.yaml 0 480 ""` -> rc 0.
+  Director: state done, elapsed 265.8 s (4.4 min; aim 3-4), s1-s4, 0 `!` lines, deaths only Bram scripted at 136.85, unscripted [], bells 1, clears 1.
+  Pell 31.67 -> Juno 35.48 (fix holds). 31 distinct subtitles; audio mean -20.1 dB. Camera cam-look medians: s3 follow 14.0 (max 19.7), s3 close_up 11.7, s4 crane 14.4.
+  Smoothness BAD: srcFps 37.4 (was 96.6), distinct fps 22.7 @20 s, 19.3 @120 s, 9.6 @220 s; load average 44 during the take (other sessions/subagent tests). Retake on a quiet machine.
+- Server 3821 stopped. Ep 2/3 cue sheets proposed as a session card (task_45d73219, Opus medium, own worktree).
+- Natan asked whether Ep 1 is voiced: yes, 32 Kokoro mp3 lines (public/voice/ep1), key = cast id + text (the cue id change does not touch them); +9.5 dB on Corvin's line in the take. Sent him the take.
